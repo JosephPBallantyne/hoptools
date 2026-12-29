@@ -1143,6 +1143,25 @@ footer a:hover {
   }
 }
 
+/* One-row menu where the full one won't fit: the logo stands in for its name and for Home */
+@media (max-width: 660px) {
+  .nav-logo {
+    font-size: 0; /* hidden from sight, still read aloud */
+    padding: 8px 4px 8px 0;
+  }
+  .nav-links {
+    flex-wrap: nowrap;
+  }
+  .nav-link {
+    padding: 10px clamp(3px, 4vw - 10px, 12px);
+    font-size: clamp(12.5px, 3.9vw, 14px);
+  }
+  .nav-link[href="/"],
+  .nav-dot {
+    display: none;
+  }
+}
+
 @media (max-width: 600px) {
   .hero h1 {
     font-size: 30px;
