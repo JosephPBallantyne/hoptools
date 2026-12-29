@@ -32,6 +32,17 @@ body {
   -webkit-user-select: none;
 }
 
+html {
+  scrollbar-gutter: auto;
+}
+
+/* The space the light/dark button (32px + 6px) and scrollbar take on the other pages */
+@media (min-width: 601px) {
+  .nav-links {
+    margin-right: calc(38px + var(--scrollbar, 0px));
+  }
+}
+
 #game {
   position: fixed;
   top: 56px;

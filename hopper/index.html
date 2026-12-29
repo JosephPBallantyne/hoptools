@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en">
+<!-- The game is always dark, so its header takes the site's dark palette whatever theme is chosen. -->
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,8 +12,8 @@
     <meta property="og:url" content="https://hoptools.studio/hopper" />
     <link rel="canonical" href="https://hoptools.studio/hopper" />
     <link rel="icon" href="../hoptools_logo_icon_only.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../style.css" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../style.css?v=7" />
+    <link rel="stylesheet" href="style.css?v=2" />
   </head>
   <body>
     <!-- SITE NAV -->
@@ -39,13 +40,24 @@
       </a>
       <div class="nav-links">
         <a class="nav-link" href="/">Home</a>
-        <a class="nav-link" href="/#revit">Revit tools</a>
-        <a class="nav-link" href="/#pocket-copy">Mac tools</a>
+        <a class="nav-link" href="/#samh">Android</a>
+        <a class="nav-link" href="/#pocket-copy">Mac</a>
+        <a class="nav-link" href="/#revit">Revit</a>
         <span class="nav-dot" aria-hidden="true"></span>
         <a class="nav-link" href="/#contact">Contact</a>
         <a class="nav-link active" href="/hopper/">Play</a>
       </div>
     </nav>
+    <script>
+      // This page never scrolls: note how wide a scrollbar would be, so the menu sits where it does elsewhere
+      (() => {
+        const probe = document.createElement('div');
+        probe.style.cssText = 'position:absolute;visibility:hidden;width:100px;overflow:scroll';
+        document.body.append(probe);
+        document.documentElement.style.setProperty('--scrollbar', `${probe.offsetWidth - probe.clientWidth}px`);
+        probe.remove();
+      })();
+    </script>
 
     <canvas id="game"></canvas>
 
